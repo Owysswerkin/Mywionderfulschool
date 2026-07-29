@@ -3,354 +3,1010 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tots &amp; Teddies — Preschool Management Dashboard</title>
+<title>Tots &amp; Teddies — Preschool Management System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --canvas:#F5F7FA;
-    --surface:#FFFFFF;
-    --surface-sunken:#EEF2F6;
-    --ink:#24303D;
-    --ink-muted:#6B7684;
-    --ink-faint:#9AA5B1;
-    --line:#E4E9EF;
+  :root {
+    --font-scale: 14px;
+    --canvas: #f4f7fb;
+    --surface: #ffffff;
+    --surface-sunken: #f0f4f8;
+    --border: #e2e8f0;
+    --ink: #1e293b;
+    --ink-muted: #64748b;
+    --ink-faint: #94a3b8;
+    
+    --brand: #2b7a9e;
+    --brand-dark: #1e5a75;
+    --brand-tint: #e6f3f8;
+    --brand-subtle: #d0e7f2;
 
-    --brand:#2E7D96;
-    --brand-dark:#215C70;
-    --brand-tint:#E5F2F5;
+    --coral: #ff7d61;
+    --coral-tint: #fff1ee;
+    --meadow: #22c55e;
+    --meadow-tint: #f0fdf4;
+    --amber: #f59e0b;
+    --amber-tint: #fffbeb;
 
-    --coral:#FF8B6B;
-    --coral-tint:#FFEEE7;
-
-    --meadow:#3FB88D;
-    --meadow-tint:#E4F7EF;
-    --amber:#F0A93E;
-    --amber-tint:#FDF1DE;
-    --purple:#7C6FD1;
-    --purple-tint:#F0EEFA;
-    --grey-status:#B6BEC7;
-
-    --radius-lg:20px;
-    --radius-md:14px;
-    --radius-sm:10px;
-    --shadow-soft: 0 2px 10px rgba(36,48,61,0.06);
-
-    --font-display:'Baloo 2', system-ui, sans-serif;
-    --font-body:'Inter', system-ui, sans-serif;
+    --radius-xl: 20px;
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --radius-sm: 6px;
+    
+    --shadow-card: 0 4px 12px rgba(15, 23, 42, 0.05);
+    --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
   }
 
-  *{box-sizing:border-box;}
-  html,body{height:100%; margin:0;}
-  body{
-    font-family:var(--font-body);
-    background:var(--canvas);
-    color:var(--ink);
-    -webkit-font-smoothing:antialiased;
-    overflow:hidden;
-  }
-  button, input, select, textarea{font-family:inherit; cursor:pointer;}
-  ::selection{background:var(--brand-tint); color:var(--brand-dark);}
-
-  .app{
-    height:100vh;
-    display:flex;
-    flex-direction:column;
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; font-size: var(--font-scale); }
+  body {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans SC', sans-serif;
+    background: var(--canvas);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* ---------- Topbar ---------- */
-  .topbar{
-    display:flex;
-    align-items:center;
-    gap:16px;
-    padding:0 20px;
-    height:60px;
-    background:var(--surface);
-    border-bottom:1px solid var(--line);
-    flex-shrink:0;
-    z-index:30;
-  }
-  .brand{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    font-family:var(--font-display);
-    font-weight:700;
-    font-size:18px;
-    color:var(--brand-dark);
-    white-space:nowrap;
-  }
-  .brand-mark{
-    width:34px;height:34px;border-radius:10px;
-    background:linear-gradient(135deg, var(--brand), var(--coral));
-    display:flex;align-items:center;justify-content:center;
-    color:#fff; font-size:16px; font-weight:800;
-    flex-shrink:0;
-  }
-  .topnav{
-    display:flex;
-    gap:4px;
-    flex:1;
-    overflow-x:auto;
-    scrollbar-width:none;
-  }
-  .topnav::-webkit-scrollbar{display:none;}
-  .topnav button{
-    border:none;
-    background:transparent;
-    color:var(--ink-muted);
-    font-size:13.5px;
-    font-weight:600;
-    padding:8px 13px;
-    border-radius:100px;
-    white-space:nowrap;
-    transition:all .15s;
-  }
-  .topnav button:hover{background:var(--surface-sunken); color:var(--ink);}
-  .topnav button.active{background:var(--brand); color:#fff;}
+  button, input, select { font-family: inherit; font-size: 1rem; }
+  
+  /* Layout */
+  .app { display: flex; flex-direction: column; min-height: 100vh; }
 
-  .topbar-actions{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    flex-shrink:0;
+  /* Top Navigation Bar */
+  .topbar {
+    height: 64px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 24px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    box-shadow: var(--shadow-sm);
   }
 
-  /* Language Switcher */
-  .lang-toggle{
-    display:flex;
-    background:var(--surface-sunken);
-    padding:3px;
-    border-radius:100px;
-    border:1px solid var(--line);
-  }
-  .lang-btn{
-    border:none;
-    background:transparent;
-    font-size:11.5px;
-    font-weight:700;
-    color:var(--ink-muted);
-    padding:4px 10px;
-    border-radius:100px;
-    transition:all .15s;
-  }
-  .lang-btn.active{
-    background:var(--surface);
-    color:var(--brand-dark);
-    box-shadow:0 1px 3px rgba(0,0,0,0.08);
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    color: var(--brand-dark);
   }
 
-  /* Teacher Profile Pill */
-  .teacher-profile{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    padding:4px 12px 4px 4px;
-    background:var(--surface-sunken);
-    border:1px solid var(--line);
-    border-radius:100px;
-  }
-  .profile-avatar{
-    width:30px; height:30px;
-    border-radius:50%;
-    background:var(--brand);
-    color:#fff;
-    font-family:var(--font-display);
-    font-weight:700;
-    font-size:12px;
-    display:flex; align-items:center; justify-content:center;
-  }
-  .profile-info{
-    display:flex; flex-direction:column; line-height:1.2;
-  }
-  .profile-name{
-    font-size:12.5px; font-weight:700; color:var(--ink);
-  }
-  .profile-role{
-    font-size:10.5px; color:var(--ink-muted); font-weight:500;
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    background: linear-gradient(135deg, var(--brand), var(--coral));
+    color: white;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.2rem;
+    box-shadow: 0 2px 6px rgba(43, 122, 158, 0.3);
   }
 
-  .icon-btn{
-    width:34px;height:34px;
-    border-radius:50%;
-    border:1px solid var(--line);
-    background:var(--surface);
-    display:flex;align-items:center;justify-content:center;
-    color:var(--ink-muted);
-    position:relative;
-  }
-  .icon-btn .dot{
-    position:absolute; top:5px; right:6px;
-    width:7px;height:7px;border-radius:50%;
-    background:var(--coral); border:1.5px solid var(--surface);
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 4px;
   }
 
-  /* ---------- Page Views Container ---------- */
-  .page-view{
-    display:none;
-    flex:1;
-    min-height:0;
-    overflow-y:auto;
-  }
-  .page-view.active{
-    display:flex;
-  }
-
-  /* ---------- Page Generic Layout ---------- */
-  .generic-page{
-    flex:1;
-    padding:28px 32px;
-    overflow-y:auto;
-    max-width:1200px;
-    margin:0 auto;
-    width:100%;
-  }
-  .page-header{
-    margin-bottom:24px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:16px;
-  }
-  .page-title{
-    font-family:var(--font-display);
-    font-size:26px;
-    margin:0 0 4px;
-    color:var(--ink);
-  }
-  .page-subtitle{
-    font-size:13.5px;
-    color:var(--ink-muted);
-    margin:0;
+  .topnav-btn {
+    padding: 8px 14px;
+    border-radius: 100px;
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
   }
 
-  /* Grid Layouts for generic pages */
-  .grid-3{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;}
-  .grid-4{display:grid; grid-template-columns:repeat(4, 1fr); gap:16px;}
-  .grid-2-1{display:grid; grid-template-columns:2fr 1fr; gap:20px;}
-
-  .card{
-    background:var(--surface);
-    border-radius:var(--radius-md);
-    padding:18px;
-    box-shadow:var(--shadow-soft);
-    border:1px solid var(--line);
-  }
-  .card-head{
-    font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.04em;
-    color:var(--ink-faint); margin-bottom:8px;
-  }
-  .card-num{
-    font-family:var(--font-display); font-size:26px; color:var(--ink);
+  .topnav-btn:hover { background: var(--surface-sunken); color: var(--ink); }
+  .topnav-btn.active {
+    background: var(--brand);
+    color: white;
+    box-shadow: 0 2px 8px rgba(43, 122, 158, 0.25);
   }
 
-  /* other styles omitted for brevity */
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ctrl-btn {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .ctrl-btn:hover { background: var(--surface-sunken); color: var(--ink); }
+
+  .user-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: #e0f2fe;
+    color: var(--brand);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: 2px solid var(--brand-subtle);
+  }
+
+  /* Main Container */
+  .main-container {
+    flex: 1;
+    padding: 20px 28px;
+    max-width: 1600px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* 3 Major Module Selector Tabs */
+  .module-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(220px, 320px));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .module-card {
+    background: var(--surface);
+    border: 2px solid transparent;
+    border-radius: var(--radius-lg);
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    box-shadow: var(--shadow-card);
+    transition: all 0.2s ease;
+  }
+
+  .module-card:hover { transform: translateY(-2px); border-color: var(--brand-subtle); }
+  .module-card.active {
+    background: linear-gradient(135deg, #eef7fc, #ffffff);
+    border-color: var(--brand);
+    box-shadow: 0 4px 14px rgba(43, 122, 158, 0.15);
+  }
+
+  .module-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--radius-md);
+    background: var(--brand-tint);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .module-title { font-weight: 800; font-size: 1rem; color: var(--brand-dark); line-height: 1.2; }
+  .module-subtitle { font-size: 0.8rem; color: var(--ink-muted); margin-top: 2px; }
+
+  /* Sub Header / Action Row */
+  .action-banner {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .total-count {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .total-count b {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--brand-dark);
+    line-height: 1;
+  }
+
+  .badge-btn {
+    background: #fef9c3;
+    border: 1px solid #fef08a;
+    color: #854d0e;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .export-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    padding: 8px 16px;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+  }
+  .export-btn:hover { background: var(--surface-sunken); }
+
+  /* Class Filters Bar */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+
+  .chip-group { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+  .chip {
+    padding: 6px 16px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip.active { background: var(--brand); color: white; border-color: var(--brand); }
+
+  .sub-tabs { display: flex; gap: 16px; font-weight: 700; font-size: 0.95rem; }
+  .sub-tab { color: var(--ink-muted); cursor: pointer; padding-bottom: 4px; border-bottom: 2px solid transparent; }
+  .sub-tab.active { color: var(--brand-dark); border-color: var(--brand); }
+
+  .search-box {
+    position: relative;
+    width: 240px;
+  }
+  .search-box input {
+    width: 100%;
+    padding: 8px 12px 8px 34px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    outline: none;
+    font-size: 0.85rem;
+    background: var(--surface);
+  }
+  .search-box svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-faint);
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Two Column Dashboard Grid */
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+  }
+
+  @media (max-width: 1200px) {
+    .dashboard-grid { grid-template-columns: 1fr; }
+  }
+
+  /* Left Column Cards */
+  .class-section-card {
+    background: #eef7fc;
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .class-section-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .class-name-badge {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--brand-dark);
+  }
+
+  .class-teachers {
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+  .class-teachers b { color: var(--ink); }
+
+  .student-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+    gap: 12px;
+  }
+
+  .student-photo-item {
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    padding: 10px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .student-photo-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+  }
+
+  .student-avatar-circle {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background-size: cover;
+    background-position: center;
+    margin-bottom: 6px;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: white;
+    font-size: 1rem;
+  }
+
+  .student-item-name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    max-width: 90px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Right Column: Statistics Table */
+  .panel-card {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 18px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 20px;
+  }
+
+  .table-responsive { overflow-x: auto; }
+  .stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    text-align: left;
+  }
+
+  .stats-table th {
+    background: #f8fafc;
+    color: var(--ink-muted);
+    font-weight: 700;
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .stats-table td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .stats-table tr:hover { background: #f8fafc; }
+
+  /* Right Column: Chart Controls & Visualization */
+  .chart-filter-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 0.8rem;
+  }
+
+  .filter-select {
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .bar-chart-container {
+    height: 220px;
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    padding-top: 20px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+
+  .bar-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .bar-stack {
+    width: 24px;
+    border-radius: 6px 6px 0 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .bar-segment { width: 100%; transition: height 0.3s ease; }
+  .bar-label { font-size: 0.75rem; color: var(--ink-muted); font-weight: 600; }
+
+  /* Views for generic subpages */
+  .page-view { display: none; }
+  .page-view.active { display: block; }
+
+  .placeholder-view {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+  }
+
+  .placeholder-view h2 { font-size: 1.5rem; color: var(--brand-dark); margin-bottom: 8px; }
+  .placeholder-view p { color: var(--ink-muted); font-size: 0.95rem; }
+
+  /* Student Detail Modal */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(4px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal-card {
+    background: var(--surface);
+    border-radius: var(--radius-xl);
+    width: 90%;
+    max-width: 520px;
+    padding: 24px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+    position: relative;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    border: none;
+    background: var(--surface-sunken);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-weight: 800;
+  }
 </style>
 </head>
 <body>
-<div class="app">
 
-  <!-- TOPBAR -->
+<div class="app">
+  <!-- Top Navigation Header -->
   <header class="topbar">
     <div class="brand">
-      <div class="brand-mark">T</div>
-      Tots &amp; Teddies
+      <div class="brand-logo">T</div>
+      <span>Tots &amp; Teddies</span>
     </div>
-    <nav class="topnav" id="topNav">
-      <button data-page="home" data-i18n="nav_home" class="active">Home</button>
-      <button data-page="commbook" data-i18n="nav_commbook">Comm-Book</button>
-      <button data-page="student" data-i18n="nav_student">Student</button>
-      <button data-page="employee" data-i18n="nav_employee">Employee Information</button>
-      <button data-page="attendance" data-i18n="nav_attendance">Attendance</button>
-      <button data-page="admissions" data-i18n="nav_admissions">Admissions</button>
-      <button data-page="growth" data-i18n="nav_growth">Growth Records</button>
-      <button data-page="finance" data-i18n="nav_finance">Finance</button>
-      <button data-page="medication" data-i18n="nav_medication">Medication</button>
+
+    <nav class="topnav" id="topnav">
+      <button class="topnav-btn" data-target="view-home" data-en="Home" data-zh="首页">Home</button>
+      <button class="topnav-btn" data-target="view-comm" data-en="Comm-Book" data-zh="家园联系册">Comm-Book</button>
+      <button class="topnav-btn active" data-target="view-student" data-en="Student Information" data-zh="学生信息">Student Information</button>
+      <button class="topnav-btn" data-target="view-employee" data-en="Employee Information" data-zh="员工信息">Employee Information</button>
+      <button class="topnav-btn" data-target="view-attendance" data-en="Attendance" data-zh="考勤记录">Attendance</button>
+      <button class="topnav-btn" data-target="view-admissions" data-en="Admissions" data-zh="招生管理">Admissions</button>
+      <button class="topnav-btn" data-target="view-growth" data-en="Growth Records" data-zh="成长记录">Growth Records</button>
+      <button class="topnav-btn" data-target="view-finance" data-en="Finance" data-zh="财务管理">Finance</button>
+      <button class="topnav-btn" data-target="view-medication" data-en="Medication" data-zh="用药记录">Medication</button>
     </nav>
-    <div class="topbar-actions">
-      <!-- Language Switcher -->
-      <div class="lang-toggle" id="langToggle">
-        <button class="lang-btn active" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="zh">中文</button>
-      </div>
 
-      <!-- Notifications -->
-      <button class="icon-btn" title="Notifications">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.73 21a2 2 0 01-3.46 0" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span class="dot"></span>
-      </button>
-
-      <!-- Teacher Profile -->
-      <div class="teacher-profile">
-        <div class="profile-avatar">SJ</div>
-        <div class="profile-info">
-          <span class="profile-name">Sarah Jenkins</span>
-          <span class="profile-role" data-i18n="role_principal">Principal</span>
-        </div>
-      </div>
+    <div class="topbar-right">
+      <button class="ctrl-btn" id="btn-font-down">A-</button>
+      <button class="ctrl-btn" id="btn-font-up">A+</button>
+      <button class="ctrl-btn" id="btn-lang">中文</button>
+      <div class="user-avatar" title="Elizabeth (Teacher)">E</div>
     </div>
   </header>
 
-  <!-- ================= PAGE 1: HOME ================= -->
-  <main class="page-view active" id="page-home">
-    <div class="generic-page">
-      <div class="page-header">
-        <div>
-          <h1 class="page-title" data-i18n="home_greeting">Good Morning, Principal Sarah</h1>
-          <p class="page-subtitle" data-i18n="home_subtitle">Here is the daily operational summary for Tots &amp; Teddies Preschool.</p>
+  <main class="main-container">
+    <!-- Student Information Page View -->
+    <div id="view-student" class="page-view active">
+      
+      <!-- Top 3 Module Tabs -->
+      <div class="module-tabs">
+        <div class="module-card active">
+          <div class="module-icon">🧑‍🏫</div>
+          <div>
+            <div class="module-title" data-en="Student Management" data-zh="学生管理">Student Management</div>
+            <div class="module-subtitle" data-en="Profiles &amp; Classes" data-zh="花名册与班级">Profiles &amp; Classes</div>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-icon">📊</div>
+          <div>
+            <div class="module-title" data-en="Student Data Analysis" data-zh="学生数据分析">Student Data Analysis</div>
+            <div class="module-subtitle" data-en="Reports &amp; Metrics" data-zh="数据与报表">Reports &amp; Metrics</div>
+          </div>
+        </div>
+
+        <div class="module-card">
+          <div class="module-icon">🎒</div>
+          <div>
+            <div class="module-title" data-en="Class &amp; Promotion Management" data-zh="班级与升学管理">Class &amp; Promotion</div>
+            <div class="module-subtitle" data-en="Groupings &amp; Upgrades" data-zh="分班与升学">Groupings &amp; Upgrades</div>
+          </div>
         </div>
       </div>
-      <div class="grid-4" style="margin-bottom:20px;">
-        <div class="card"><div class="card-head" data-i18n="total_enrolled">Total Enrolled</div><div class="card-num">198</div></div>
-        <div class="card"><div class="card-head" data-i18n="present_today">Present Today</div><div class="card-num" style="color:var(--meadow)">172</div></div>
-        <div class="card"><div class="card-head" data-i18n="late_arrivals">Late Arrivals</div><div class="card-num" style="color:var(--amber)">14</div></div>
-        <div class="card"><div class="card-head" data-i18n="staff_on_duty">Staff On Duty</div><div class="card-num" style="color:var(--brand)">24</div></div>
+
+      <!-- Action Banner -->
+      <div class="action-banner">
+        <div class="total-count">
+          <span data-en="Total number of kindergarten students" data-zh="幼儿园学生总人数">Total number of kindergarten students</span>
+          <b>200</b>
+        </div>
+
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <button class="badge-btn">
+            <span>🌼</span>
+            <span data-en="List of Pre-registered Students" data-zh="预报名学生列表">List of Pre-registered Students</span>
+          </button>
+
+          <button class="export-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span data-en="Export all student information" data-zh="导出所有学生信息">Export all student information</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Class Filter Chips & Search -->
+      <div class="filter-bar">
+        <div class="chip-group" id="class-chips">
+          <button class="chip active" data-class="all">All</button>
+          <button class="chip" data-class="PG-1">PG-1</button>
+          <button class="chip" data-class="PG-2">PG-2</button>
+          <button class="chip" data-class="N-1">N-1</button>
+          <button class="chip" data-class="N-2">N-2</button>
+          <button class="chip" data-class="K-1">K-1</button>
+          <button class="chip" data-class="K-2">K-2</button>
+          <button class="chip" data-class="H-1">H-1</button>
+          <button class="chip" data-class="H-2">H-2</button>
+        </div>
+
+        <div style="display: flex; gap: 20px; align-items: center;">
+          <div class="sub-tabs">
+            <span class="sub-tab active" data-en="List of students" data-zh="学生列表">List of students</span>
+            <span class="sub-tab" data-en="List of Parent Accounts" data-zh="家长账号列表">List of Parent Accounts</span>
+          </div>
+
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" id="search-input" placeholder="Search" data-en-ph="Search" data-zh-ph="搜索">
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Dashboard 2-Column Content -->
+      <div class="dashboard-grid">
+        <!-- Left Side: Student Class Cards -->
+        <div id="student-cards-container">
+          <!-- Class PG-1 Card -->
+          <div class="class-section-card" data-class-section="PG-1">
+            <div class="class-section-head">
+              <span class="class-name-badge">PG-1</span>
+              <span class="class-teachers">
+                <span data-en="Classroom teacher" data-zh="班主任">Classroom teacher</span>: <b>Elizabeth</b> &nbsp;·&nbsp;
+                <span data-en="Tutor" data-zh="助教">Tutor</span>: <b>Kinsley</b>
+              </span>
+            </div>
+
+            <div class="student-photo-grid">
+              <div class="student-photo-item" onclick="openStudentModal('Marc Johnson', 'PG-1')">
+                <div class="student-avatar-circle" style="background-color: #2b7a9e;">MJ</div>
+                <div class="student-item-name">Marc Johnson</div>
+              </div>
+              <div class="student-photo-item" onclick="openStudentModal('Ethan Miller', 'PG-1')">
+                <div class="student-avatar-circle" style="background-color: #ff7d61;">EM</div>
+                <div class="student-item-name">Ethan Miller</div>
+              </div>
+              <div class="student-photo-item" onclick="openStudentModal('Chloe Wilson', 'PG-1')">
+                <div class="student-avatar-circle" style="background-color: #22c55e;">CW</div>
+                <div class="student-item-name">Chloe Wilson</div>
+              </div>
+              <div class="student-photo-item" onclick="openStudentModal('Liam Taylor', 'PG-1')">
+                <div class="student-avatar-circle" style="background-color: #f59e0b;">LT</div>
+                <div class="student-item-name">Liam Taylor</div>
+              </div>
+              <div class="student-photo-item" onclick="openStudentModal('Oliver Williams', 'PG-1')">
+                <div class="student-avatar-circle" style="background-color: #8b5cf6;">OW</div>
+                <div class="student-item-name">Oliver Williams</div>
+              </div>
+              <div class="student-photo-item" onclick="openStudentModal('Noah Davis', 'PG-1')">
+                <div class="student-avatar-circle" style="background-color: #ec4899;">ND</div>
+                <div class="student-item-name">Noah Davis</div>
+              </div>
+              <div class="student-photo-item" onclick="openStudentModal('Lily Anderson', 'PG-1')">
+                <div class="student-avatar-circle" style="background-color: #06b6d4;">LA</div>
+                <div class="student-item-name">Lily Anderson</div>
+              </div>
+              <div class="student-photo-item" onclick="openStudentModal('Mia Rodriguez', 'PG-1')">
+                <div class="student-avatar-circle" style="background-color: #10b981;">MR</div>
+                <div class="student-item-name">Mia Rodriguez</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Class N-1 Card -->
+          <div class="class-section-card" data-class-section="N-1">
+            <div class="class-section-head">
+              <span class="class-name-badge">N-1</span>
+              <span class="class-teachers">
+                <span data-en="Classroom teacher" data-zh="班主任">Classroom teacher</span>: <b>Elizabeth</b> &nbsp;·&nbsp;
+                <span data-en="Tutor" data-zh="助教">Tutor</span>: <b>Kinsley</b>
+              </span>
+            </div>
+
+            <div class="student-photo-grid">
+              <div class="student-photo-item" onclick="openStudentModal('Lucas Brown', 'N-1')">
+                <div class="student-avatar-circle" style="background-color: #6366f1;">LB</div>
+                <div class="student-item-name">Lucas Brown</div>
+              </div>
+              <div class="student-photo-item" onclick="openStudentModal('Zoe Garcia', 'N-1')">
+                <div class="student-avatar-circle" style="background-color: #f43f5e;">ZG</div>
+                <div class="student-item-name">Zoe Garcia</div>
+              </div>
+              <div class="student-photo-item" onclick="openStudentModal('Ella Martinez', 'N-1')">
+                <div class="student-avatar-circle" style="background-color: #14b8a6;">EM</div>
+                <div class="student-item-name">Ella Martinez</div>
+              </div>
+              <div class="student-photo-item" onclick="openStudentModal('Sophie Thomas', 'N-1')">
+                <div class="student-avatar-circle" style="background-color: #a855f7;">ST</div>
+                <div class="student-item-name">Sophie Thomas</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Statistics & Charts -->
+        <div>
+          <!-- Table Panel -->
+          <div class="panel-card">
+            <div class="table-responsive">
+              <table class="stats-table">
+                <thead>
+                  <tr>
+                    <th data-en="Class Name" data-zh="班级名称">Class Name</th>
+                    <th data-en="Capacity" data-zh="容量">Capacity</th>
+                    <th data-en="Full Day" data-zh="全天班">Full Day</th>
+                    <th data-en="Total Number of Student" data-zh="总学生数">Total Student</th>
+                    <th data-en="Total Number of Vacancy" data-zh="总空位数">Total Vacancy</th>
+                    <th data-en="Occupancy Rate" data-zh="入读率">Occupancy Rate</th>
+                    <th data-en="Vacancy Rate" data-zh="空置率">Vacancy Rate</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>PG-1</td><td>25</td><td>20</td><td>20</td><td>1</td><td>94%</td><td>4%</td></tr>
+                  <tr><td>PG-2</td><td>25</td><td>20</td><td>20</td><td>2</td><td>95%</td><td>5%</td></tr>
+                  <tr><td>N-1</td><td>25</td><td>20</td><td>19</td><td>1</td><td>97%</td><td>7%</td></tr>
+                  <tr><td>N-2</td><td>25</td><td>20</td><td>20</td><td>1</td><td>94%</td><td>4%</td></tr>
+                  <tr><td>K-1</td><td>25</td><td>20</td><td>19</td><td>3</td><td>95%</td><td>5%</td></tr>
+                  <tr><td>K-2</td><td>25</td><td>20</td><td>20</td><td>1</td><td>95%</td><td>5%</td></tr>
+                  <tr><td>H-1</td><td>25</td><td>20</td><td>20</td><td>1</td><td>95%</td><td>5%</td></tr>
+                  <tr><td>H-2</td><td>25</td><td>20</td><td>20</td><td>1</td><td>95%</td><td>5%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Chart Panel -->
+          <div class="panel-card">
+            <div class="chart-filter-row">
+              <span data-en="Year" data-zh="年份">Year</span>
+              <select class="filter-select"><option>2026</option></select>
+
+              <span data-en="Level" data-zh="年级">Level</span>
+              <select class="filter-select"><option>All</option></select>
+
+              <span data-en="Gender" data-zh="性别">Gender</span>
+              <select class="filter-select"><option>All</option></select>
+
+              <span data-en="Age" data-zh="年龄">Age</span>
+              <select class="filter-select"><option>All</option></select>
+
+              <span data-en="Nationality" data-zh="国籍">Nationality</span>
+              <select class="filter-select"><option>All</option></select>
+            </div>
+
+            <!-- Bar Chart Simulation -->
+            <div class="bar-chart-container">
+              <div class="bar-group">
+                <div class="bar-stack" style="height: 70%;">
+                  <div class="bar-segment" style="height: 40%; background: #ff7d61;"></div>
+                  <div class="bar-segment" style="height: 35%; background: #2b7a9e;"></div>
+                  <div class="bar-segment" style="height: 25%; background: #22c55e;"></div>
+                </div>
+                <span class="bar-label">PG</span>
+              </div>
+
+              <div class="bar-group">
+                <div class="bar-stack" style="height: 85%;">
+                  <div class="bar-segment" style="height: 30%; background: #ff7d61;"></div>
+                  <div class="bar-segment" style="height: 40%; background: #2b7a9e;"></div>
+                  <div class="bar-segment" style="height: 30%; background: #22c55e;"></div>
+                </div>
+                <span class="bar-label">N1</span>
+              </div>
+
+              <div class="bar-group">
+                <div class="bar-stack" style="height: 60%;">
+                  <div class="bar-segment" style="height: 50%; background: #ff7d61;"></div>
+                  <div class="bar-segment" style="height: 25%; background: #2b7a9e;"></div>
+                  <div class="bar-segment" style="height: 25%; background: #22c55e;"></div>
+                </div>
+                <span class="bar-label">N2</span>
+              </div>
+
+              <div class="bar-group">
+                <div class="bar-stack" style="height: 90%;">
+                  <div class="bar-segment" style="height: 35%; background: #ff7d61;"></div>
+                  <div class="bar-segment" style="height: 35%; background: #2b7a9e;"></div>
+                  <div class="bar-segment" style="height: 30%; background: #22c55e;"></div>
+                </div>
+                <span class="bar-label">K1</span>
+              </div>
+
+              <div class="bar-group">
+                <div class="bar-stack" style="height: 75%;">
+                  <div class="bar-segment" style="height: 20%; background: #ff7d61;"></div>
+                  <div class="bar-segment" style="height: 50%; background: #2b7a9e;"></div>
+                  <div class="bar-segment" style="height: 30%; background: #22c55e;"></div>
+                </div>
+                <span class="bar-label">K2</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Generic Views for other menu items -->
+    <div id="view-home" class="page-view">
+      <div class="placeholder-view">
+        <h2 data-en="Home Dashboard" data-zh="系统首页">Home Dashboard</h2>
+        <p data-en="Welcome to Tots &amp; Teddies Management Portal" data-zh="欢迎来到 Tots &amp; Teddies 幼儿园管理系统">Welcome to Tots &amp; Teddies Management Portal</p>
+      </div>
+    </div>
+
+    <div id="view-comm" class="page-view">
+      <div class="placeholder-view">
+        <h2 data-en="Comm-Book" data-zh="家园联系册">Comm-Book</h2>
+        <p data-en="Daily updates and communication between parents and teachers" data-zh="家长与教师之间的日常沟通与记录">Daily updates and communication between parents and teachers</p>
+      </div>
+    </div>
+
+    <div id="view-employee" class="page-view">
+      <div class="placeholder-view">
+        <h2 data-en="Employee Information" data-zh="员工信息">Employee Information</h2>
+        <p data-en="Manage teachers, tutors, and administrative staff" data-zh="管理教师、助教和行政人员信息">Manage teachers, tutors, and administrative staff</p>
+      </div>
+    </div>
+
+    <div id="view-attendance" class="page-view">
+      <div class="placeholder-view">
+        <h2 data-en="Attendance Records" data-zh="考勤记录">Attendance Records</h2>
+        <p data-en="Track daily student and teacher check-ins" data-zh="追踪学生及教师每日打卡状态">Track daily student and teacher check-ins</p>
+      </div>
+    </div>
+
+    <div id="view-admissions" class="page-view">
+      <div class="placeholder-view">
+        <h2 data-en="Admissions &amp; Registration" data-zh="招生与报名">Admissions &amp; Registration</h2>
+        <p data-en="Manage applications, campus tours, and waitlists" data-zh="管理入读申请、校园参观与等待队列">Manage applications, campus tours, and waitlists</p>
+      </div>
+    </div>
+
+    <div id="view-growth" class="page-view">
+      <div class="placeholder-view">
+        <h2 data-en="Growth Records" data-zh="成长记录">Growth Records</h2>
+        <p data-en="Height, weight, health assessments, and developmental metrics" data-zh="身高、体重、健康评估与成长指标">Height, weight, health assessments, and developmental metrics</p>
+      </div>
+    </div>
+
+    <div id="view-finance" class="page-view">
+      <div class="placeholder-view">
+        <h2 data-en="Finance &amp; Tuition" data-zh="财务与学费">Finance &amp; Tuition</h2>
+        <p data-en="Tuition invoices, subsidies, and payment status" data-zh="学费账单、政府补贴及缴费状态">Tuition invoices, subsidies, and payment status</p>
+      </div>
+    </div>
+
+    <div id="view-medication" class="page-view">
+      <div class="placeholder-view">
+        <h2 data-en="Medication Logs" data-zh="用药记录">Medication Logs</h2>
+        <p data-en="Parent authorization and medication tracking" data-zh="家长委托用药与给药记录">Parent authorization and medication tracking</p>
       </div>
     </div>
   </main>
+</div>
 
-  <!-- ================= PAGE 2: COMM-BOOK ================= -->
-  <main class="page-view" id="page-commbook">
-    <div class="generic-page">
-      <div class="page-header">
-        <div>
-          <h1 class="page-title" data-i18n="nav_commbook">Comm-Book Messages</h1>
-          <p class="page-subtitle">Parent-teacher communication log and daily activity updates.</p>
-        </div>
-        <button class="btn btn-primary" onclick="openMsgModal()">+ New Broadcast</button>
-      </div>
-      <div class="table-card">
-        <table class="data-table">
-          <thead>
-            <tr><th>Student</th><th>Class</th><th>Sender</th><th>Subject / Message</th><th>Time</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><b>Ethan Johnson</b></td><td>PG-1</td><td>Elizabeth (Teacher)</td><td>Morning Circle participation note &amp; lunch update</td><td>09:30 AM</td></tr>
-            <tr><td><b>Mia Miller</b></td><td>N-1</td><td>Parent (Wilson)</td><td>Medication request for afternoon nap</td><td>08:45 AM</td></tr>
-          </tbody>
-        </table>
-      </div>
+<!-- Modal Popup for Student Profile -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="modal-student-name" style="margin-top:0; font-size: 1.3rem; color: var(--brand-dark);">Student Details</h3>
+    <p style="color: var(--ink-muted);" id="modal-student-class">Class: PG-1</p>
+    <hr style="border: none; border-top: 1px solid var(--border); margin: 16px 0;">
+    <div style="font-size: 0.9rem; display: grid; gap: 8px;">
+      <div><b>Status:</b> Checked-in</div>
+      <div><b>Guardian:</b> Johnson Family</div>
+      <div><b>Contact:</b> +65 9123 4567</div>
+      <div><b>Allergies:</b> None reported</div>
     </div>
-  </main>
-
+  </div>
 </div>
 
 <script>
-// Small helper to switch page views
-function switchPage(page){
-  document.querySelectorAll('.page-view').forEach(p=>p.classList.remove('active'));
-  const el = document.getElementById('page-' + page);
-  if(el) el.classList.add('active');
+  let currentLang = 'en';
+  let fontScale = 14;
 
-  // update topnav active state
-  document.querySelectorAll('#topNav button').forEach(b=>{
-    b.classList.toggle('active', b.getAttribute('data-page') === page);
+  // Font Control
+  document.getElementById('btn-font-up').addEventListener('click', () => {
+    if (fontScale < 18) {
+      fontScale++;
+      document.documentElement.style.setProperty('--font-scale', fontScale + 'px');
+    }
   });
-}
 
-function openMsgModal(){
-  alert('Open message modal (placeholder)');
-}
+  document.getElementById('btn-font-down').addEventListener('click', () => {
+    if (fontScale > 12) {
+      fontScale--;
+      document.documentElement.style.setProperty('--font-scale', fontScale + 'px');
+    }
+  });
+
+  // Language Switching
+  const langBtn = document.getElementById('btn-lang');
+  langBtn.addEventListener('click', () => {
+    currentLang = currentLang === 'en' ? 'zh' : 'en';
+    langBtn.textContent = currentLang === 'en' ? '中文' : 'English';
+
+    document.querySelectorAll('[data-en]').forEach(el => {
+      el.textContent = currentLang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-zh');
+    });
+
+    document.querySelectorAll('[data-en-ph]').forEach(el => {
+      el.placeholder = currentLang === 'en' ? el.getAttribute('data-en-ph') : el.getAttribute('data-zh-ph');
+    });
+  });
+
+  // Navigation Switching
+  const navBtns = document.querySelectorAll('.topnav-btn');
+  const pageViews = document.querySelectorAll('.page-view');
+
+  navBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      navBtns.forEach(b => b.classList.remove('active'));
+      pageViews.forEach(v => v.classList.remove('active'));
+
+      btn.classList.add('active');
+      const targetId = btn.getAttribute('data-target');
+      document.getElementById(targetId).classList.add('active');
+    });
+  });
+
+  // Class Filter Chips
+  const classChips = document.querySelectorAll('#class-chips .chip');
+  const classSections = document.querySelectorAll('[data-class-section]');
+
+  classChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      classChips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+
+      const selectedClass = chip.getAttribute('data-class');
+      classSections.forEach(sec => {
+        if (selectedClass === 'all' || sec.getAttribute('data-class-section') === selectedClass) {
+          sec.style.display = 'block';
+        } else {
+          sec.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  // Student Search Filtering
+  const searchInput = document.getElementById('search-input');
+  searchInput.addEventListener('input', (e) => {
+    const query = e.target.value.toLowerCase().trim();
+    const studentItems = document.querySelectorAll('.student-photo-item');
+
+    studentItems.forEach(item => {
+      const name = item.querySelector('.student-item-name').textContent.toLowerCase();
+      if (name.includes(query)) {
+        item.style.display = 'flex';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  });
+
+  // Modal Functions
+  function openStudentModal(name, className) {
+    document.getElementById('modal-student-name').textContent = name;
+    document.getElementById('modal-student-class').textContent = 'Class: ' + className;
+    document.getElementById('modal-overlay').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('modal-overlay').classList.remove('open');
+  }
 </script>
 </body>
 </html>
